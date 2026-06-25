@@ -15,3 +15,18 @@ jobs:
         run: |
           echo "Ergänze diesen Workflow anhand des Aufgabenblatts."
           echo "Ziel: Checkout, Setup, npm ci, Lint, Test, Build und Artefakt."
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Starte den Test-Job
+        run: echo "Wir starten den Test-Job"
+      - name: Checke den Code aus dem Repo aus
+        uses: actions/checkout@v6
+      - name: Installiere NodeJS
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      
+
